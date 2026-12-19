@@ -2,11 +2,17 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>هل يحق لي شراء الخدمة؟ | قانون الضمان الاجتماعي 18 لسنة 2023</title>
     <meta name="description" content="أداة عراقية مجانية لمعرفة مدى أحقيتك في شراء الخدمة وفق قانون الضمان الاجتماعي رقم 18 لسنة 2023، مع نصائح تفصيلية وحساب دقيق." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b3b4f'/%3E%3Cpath d='M18 33l10 10 18-22' fill='none' stroke='%23c79a3e' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <meta property="og:title" content="هل يحق لي شراء الخدمة؟ | الضمان الاجتماعي العراقي" />
+    <meta property="og:description" content="اعرف مدى أحقيتك في شراء الخدمة وفق قانون الضمان الاجتماعي رقم 18 لسنة 2023." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_IQ" />
     <meta name="theme-color" content="#1b3b4f" />
     <meta name="mobile-web-app-capable" content="yes" />
     <style>
@@ -29,6 +35,9 @@
             --radius-sm: 12px;
             --font-ar: 'Tajawal', 'Almarai', sans-serif;
             --transition: 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --font: var(--font-ar);
+            --radius: var(--radius-lg);
+            --primary: var(--primary-mid);
         }
 
         *,
@@ -49,6 +58,7 @@
             color: var(--text-dark);
             line-height: 1.7;
             min-height: 100vh;
+            min-height: 100dvh;
             padding: 0 16px 40px;
             background-image: radial-gradient(circle at 10% 20%, rgba(74, 144, 166, 0.06) 0%, transparent 40%),
                 radial-gradient(circle at 90% 80%, rgba(199, 154, 62, 0.07) 0%, transparent 45%);
@@ -135,8 +145,6 @@
         /* ===== CARDS ===== */
         .card {
             background: var(--card-bg);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
             border-radius: var(--radius-lg);
             box-shadow: var(--shadow-soft);
             border: 1px solid rgba(255, 255, 255, 0.6);
@@ -721,8 +729,6 @@
             position: fixed;
             inset: 0;
             background: rgba(10, 25, 35, 0.55);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
             z-index: 600;
             display: none;
             align-items: flex-end;
@@ -745,6 +751,8 @@
             width: 100%;
             max-width: 720px;
             max-height: 88vh;
+            max-height: 88dvh;
+            overscroll-behavior: contain;
             overflow-y: auto;
             border-radius: 28px 28px 0 0;
             box-shadow: 0 -10px 50px rgba(0, 0, 0, 0.15);
@@ -1048,7 +1056,313 @@
                 grid-template-columns: 1fr 1fr;
             }
         }
-    </style>
+
+        /* ===== ENHANCEMENTS: ألوان وتفاعل ===== */
+        :root {
+            --c-green: #1f9d6b; --c-green-bg: rgba(31,157,107,.10);
+            --c-amber: #e08a1e; --c-amber-bg: rgba(224,138,30,.12);
+            --c-red: #d6455d;   --c-red-bg: rgba(214,69,93,.10);
+            --c-teal: #14b8a6;
+        }
+        body {
+            background-image:
+                radial-gradient(circle at 8% 12%, rgba(20,184,166,.14) 0%, transparent 38%),
+                radial-gradient(circle at 92% 18%, rgba(199,154,62,.16) 0%, transparent 40%),
+                radial-gradient(circle at 50% 95%, rgba(74,144,166,.14) 0%, transparent 45%);
+        }
+        #scrollBar {
+            position: fixed; top: 0; right: 0; height: 4px; width: 0; z-index: 99;
+            background: linear-gradient(270deg, var(--accent-gold), var(--c-teal), var(--primary-light));
+            transition: width .15s linear; border-radius: 0 0 4px 4px;
+        }
+        .app-header {
+            position: relative; padding: 22px 18px; margin: 14px 0 22px;
+            border: none; border-radius: var(--radius-lg); color: #fff;
+            background: linear-gradient(120deg, #1b3b4f, #2a5f7a, #14b8a6, #2a5f7a);
+            background-size: 300% 300%; animation: hdrFlow 14s ease infinite;
+            box-shadow: 0 14px 34px rgba(27,59,79,.28);
+        }
+        @keyframes hdrFlow { 0%,100% {background-position: 0% 50%} 50% {background-position: 100% 50%} }
+        .app-header .app-title h1 { color: #fff; font-size: 1.3rem; }
+        .app-header .app-title p { color: rgba(255,255,255,.82); font-size: .78rem; }
+        .app-header .icon-btn { background: rgba(255,255,255,.18); color: #fff; }
+        .app-header .icon-btn:hover { background: rgba(255,255,255,.32); }
+
+        /* ظهور تدريجي */
+        .card, .plan-card, .headline-box { animation: riseIn .55s cubic-bezier(.2,.8,.2,1) both; }
+        .container > .card:nth-of-type(2) { animation-delay: .08s; }
+        .container > .card:nth-of-type(3) { animation-delay: .16s; }
+        @keyframes riseIn { from {opacity:0; transform: translateY(18px) scale(.98)} to {opacity:1; transform:none} }
+        .plan-card:nth-child(2) { animation-delay: .1s; }
+        .plan-card:nth-child(3) { animation-delay: .2s; }
+        .plan-card:nth-child(4) { animation-delay: .3s; }
+        .card:hover { transform: translateY(-3px); }
+
+        /* أزرار الاختيار */
+        #gateYes { --g: var(--c-green); } #gateNo { --g: var(--c-amber); }
+        .gate-btn { position: relative; overflow: hidden; }
+        .gate-btn:hover { transform: translateY(-3px); border-color: var(--g); background: color-mix(in srgb, var(--g) 8%, transparent); }
+        .gate-btn:active { transform: scale(.96); }
+        .gate-btn.active {
+            border-color: var(--g); color: #fff;
+            background: linear-gradient(145deg, var(--g), color-mix(in srgb, var(--g) 70%, #000));
+            box-shadow: 0 10px 22px color-mix(in srgb, var(--g) 40%, transparent);
+            animation: pop .35s ease;
+        }
+        .gate-btn.active svg { stroke: #fff; transform: scale(1.15) rotate(-6deg); }
+        .gate-btn.active span { color: #fff; }
+        @keyframes pop { 50% { transform: scale(1.05) } }
+
+        /* الحقول */
+        input, select { transition: box-shadow .2s, border-color .2s, transform .2s; }
+        input:focus, select:focus {
+            outline: none; border-color: var(--c-teal) !important;
+            box-shadow: 0 0 0 4px rgba(20,184,166,.18); transform: translateY(-1px);
+        }
+        input.filled, select.filled { border-color: var(--c-green) !important; background-image: none; }
+
+        /* زر الحساب */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-gold), #e6b450 50%, var(--accent-gold));
+            background-size: 200% 100%; color: #2a1d05; font-weight: 800;
+            box-shadow: 0 8px 20px rgba(199,154,62,.38); position: relative; overflow: hidden;
+        }
+        .btn-primary:hover { background-position: 100% 0; }
+        .btn-primary:active { transform: scale(.97); }
+        .ripple { position: absolute; border-radius: 50%; background: rgba(255,255,255,.55);
+            transform: scale(0); animation: rip .6s linear; pointer-events: none; }
+        @keyframes rip { to { transform: scale(4); opacity: 0; } }
+
+        /* بطاقات النتائج الملونة */
+        .plan-card { border-width: 2px; border-top-width: 5px; }
+        .plan-card:has(.plan-status.ok)   { border-color: var(--c-green); background: linear-gradient(180deg, var(--c-green-bg), transparent 45%); }
+        .plan-card:has(.plan-status.warn) { border-color: var(--c-amber); background: linear-gradient(180deg, var(--c-amber-bg), transparent 45%); }
+        .plan-card:has(.plan-status.bad)  { border-color: var(--c-red);   background: linear-gradient(180deg, var(--c-red-bg), transparent 45%); }
+        .plan-card.best { box-shadow: 0 10px 28px rgba(199,154,62,.30); transform: scale(1.015); }
+        .plan-card:not(.expired):hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+        .headline-box.ok   { background: linear-gradient(135deg, #d9f5e8, #f0fbf6); }
+        .headline-box.warn { background: linear-gradient(135deg, #fdeccf, #fff7ea); }
+        .headline-box.bad  { background: linear-gradient(135deg, #fbdde3, #fff3f5); }
+        .headline-box svg { animation: bounceIn .7s ease .2s both; }
+        @keyframes bounceIn { 0% {transform: scale(0)} 60% {transform: scale(1.25)} 100% {transform: scale(1)} }
+
+        /* قصاصات احتفال */
+        .confetti { position: fixed; top: -12px; width: 9px; height: 14px; z-index: 100; pointer-events: none;
+            animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(105vh) rotate(720deg); opacity: .9; } }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+        /* ===== مدة الخدمة: أشهر أو سنوات+أشهر ===== */
+        .svc-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .svc-top .svc-help-btn { position: static; transform: none; flex-shrink: 0; }
+        .svc-modes { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px;
+            background: rgba(42,95,122,.08); border-radius: 14px; }
+        .svc-tab { border: none; background: transparent; font-family: inherit; font-weight: 700; font-size: .85rem;
+            color: var(--text-mid); padding: 10px 6px; border-radius: 11px; cursor: pointer; transition: all .25s; }
+        .svc-tab.active { background: linear-gradient(135deg, var(--primary-mid), var(--primary-dark)); color: #fff;
+            box-shadow: 0 6px 14px rgba(27,59,79,.28); }
+        .svc-wrapper .input-text { padding-left: 16px; }
+        .svc-wrapper .svc-unit, .ym-field .svc-unit { position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+            font-size: .8rem; font-weight: 700; color: var(--text-light); pointer-events: none; }
+        .svc-wrapper .input-text, .ym-field .input-text { padding-left: 52px; }
+        .svc-ym { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .svc-ym[hidden], .svc-wrapper[hidden] { display: none; }
+        .ym-field { display: block; }
+        .svc-hint { display: none !important; }
+        .svc-total { display: none; margin-top: 12px; padding: 12px 16px; border-radius: 14px; white-space: normal;
+            background: linear-gradient(135deg, var(--c-green-bg), rgba(20,184,166,.10)); border: 1.5px solid rgba(31,157,107,.35);
+            align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; animation: riseIn .35s both; }
+        .svc-total.show { display: flex; }
+        .svc-total .t-label { font-size: .78rem; font-weight: 700; color: var(--text-mid); }
+        .svc-total b { font-size: 1.15rem; color: var(--c-green); font-weight: 800; }
+        .svc-total .t-eq { width: 100%; font-size: .8rem; color: var(--primary-dark); font-weight: 600; }
+        .ym-cap { display: block; font-size: .78rem; font-weight: 700; color: var(--text-mid); margin-bottom: 6px; }
+        .ym-box { position: relative; }
+        .ym-select .input-text { appearance: none; -webkit-appearance: none; width: 100%; padding: 0 16px 0 44px; cursor: pointer;
+            font-family: inherit; font-size: 1.05rem; font-weight: 800; color: var(--primary-dark); text-align: right; text-align-last: right; }
+        .ym-select .ym-box::after { content: ""; position: absolute; left: 18px; top: 50%; width: 8px; height: 8px; margin-top: -6px;
+            border-left: 2px solid var(--accent-gold); border-bottom: 2px solid var(--accent-gold); transform: rotate(-45deg); pointer-events: none; }
+        .svc-note { font-size: .72rem; color: var(--text-light); margin-top: 8px; white-space: normal; }
+
+        /* ===== المزيد من المعلومات / فيسبوك ===== */
+        .fb-section { background: var(--card-bg); border: 1px solid rgba(255,255,255,.7); border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft); padding: 18px; margin: 20px 0; }
+        .more-head { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: .95rem;
+            color: var(--primary-dark); margin-bottom: 14px; }
+        .more-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent-gold);
+            box-shadow: 0 0 0 4px rgba(199,154,62,.2); }
+        .fb-card { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 18px; text-decoration: none;
+            background: linear-gradient(135deg, #1877F2, #0f5bd1); color: #fff; box-shadow: 0 10px 24px rgba(24,119,242,.32);
+            transition: transform .25s, box-shadow .25s; }
+        .fb-card:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(24,119,242,.4); }
+        .fb-card:active { transform: scale(.98); }
+        .fb-icon-wrap { width: 48px; height: 48px; border-radius: 14px; background: rgba(255,255,255,.2);
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .fb-icon-wrap svg { width: 26px; height: 26px; }
+        .fb-card .fb-text { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+        .fb-card .fb-title { font-size: .78rem; color: rgba(255,255,255,.85); margin: 0; }
+        .fb-card .fb-name { font-size: 1rem; font-weight: 800; color: #fff; margin: 0; }
+        .fb-card .fb-btn { background: #fff; color: #1877F2; border-radius: 30px; padding: 9px 16px; font-size: .82rem;
+            font-weight: 800; flex-shrink: 0; }
+        .more-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+        .chip { flex: 1; min-width: 140px; text-align: center; text-decoration: none; cursor: pointer; font-family: inherit;
+            font-weight: 700; font-size: .85rem; color: var(--primary-dark); padding: 11px 14px; border-radius: 14px;
+            background: rgba(42,95,122,.07); border: 1.5px solid rgba(42,95,122,.14); transition: all .25s; }
+        .chip:hover { background: rgba(199,154,62,.15); border-color: var(--accent-gold); transform: translateY(-2px); }
+        @media (max-width: 420px) { .fb-card { flex-wrap: wrap; } .fb-card .fb-btn { width: 100%; text-align: center; } }
+
+        /* ===== النصوص القانونية (المودال) ===== */
+        .lm-sw { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: rgba(42,95,122,.08);
+            border-radius: 14px; margin-bottom: 16px; position: sticky; top: 8px; z-index: 2; background: #eef4f7; box-shadow: 0 0 0 8px #fff; }
+        .lm-sw-btn { border: none; background: transparent; font-family: inherit; font-weight: 800; font-size: .88rem; color: var(--text-mid);
+            padding: 10px; border-radius: 11px; cursor: pointer; transition: all .25s; }
+        .lm-sw-btn.active { color: #fff; background: linear-gradient(135deg, var(--primary-mid), var(--primary-dark)); box-shadow: 0 6px 14px rgba(27,59,79,.28); }
+        .lm-sw.female .lm-sw-btn.active { background: linear-gradient(135deg, #c2476f, #9d2f58); box-shadow: 0 6px 14px rgba(157,47,88,.3); }
+        .lm-sec { margin-bottom: 20px; padding: 16px; border-radius: 18px; background: rgba(255,255,255,.65);
+            border: 1px solid rgba(42,95,122,.10); animation: riseIn .4s both; }
+        .lm-sec h4 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .98rem; font-weight: 800;
+            color: var(--primary-dark); margin-bottom: 10px; }
+        .lm-art { background: linear-gradient(135deg, var(--accent-gold), #e6b450); color: #2a1d05; font-size: .72rem; font-weight: 800;
+            padding: 3px 11px; border-radius: 20px; white-space: nowrap; }
+        .lm-p { font-size: .85rem; color: var(--text-mid); line-height: 1.8; }
+        .lm-stat { display: flex; align-items: center; gap: 14px; margin-top: 12px; padding: 12px 16px; border-radius: 14px;
+            background: linear-gradient(135deg, rgba(20,184,166,.12), rgba(74,144,166,.10)); }
+        .lm-stat b { font-size: 2.2rem; line-height: 1; font-weight: 800; color: var(--c-teal); }
+        .lm-stat span { font-size: .82rem; font-weight: 700; color: var(--primary-dark); line-height: 1.5; }
+        .lm-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+        .lm-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: rgba(42,95,122,.06);
+            border: 1.5px solid rgba(42,95,122,.10); transition: transform .2s; }
+        .lm-row:hover { transform: translateX(-3px); }
+        .lm-age { min-width: 52px; height: 52px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            font-size: 1.3rem; font-weight: 800; color: #fff; background: linear-gradient(145deg, var(--primary-mid), var(--primary-dark)); line-height: 1; }
+        .lm-age small { font-size: .6rem; font-weight: 600; opacity: .85; margin-top: 3px; }
+        .lm-row .lm-txt { font-size: .86rem; color: var(--text-mid); line-height: 1.6; }
+        .lm-row .lm-txt strong { color: var(--primary-dark); font-size: .95rem; }
+        .lm.is-female .lm-age { background: linear-gradient(145deg, #c2476f, #9d2f58); }
+        .lm.is-female .lm-row { background: rgba(194,71,111,.06); border-color: rgba(194,71,111,.16); }
+        .lm-quote { border-right: 4px solid var(--accent-gold); background: rgba(199,154,62,.10); padding: 12px 14px; border-radius: 12px;
+            font-size: .88rem; line-height: 1.8; color: var(--text-dark); }
+        .lm-table { margin-top: 10px; border-radius: 14px; overflow: hidden; border: 1.5px solid rgba(42,95,122,.14); }
+        .lm-tr { display: grid; grid-template-columns: 1.1fr 1fr 1fr; align-items: center; text-align: center; font-size: .82rem; }
+        .lm-tr > * { padding: 10px 6px; }
+        .lm-tr.head { background: linear-gradient(135deg, var(--primary-mid), var(--primary-dark)); color: #fff; font-weight: 700; font-size: .74rem; }
+        .lm.is-female .lm-tr.head { background: linear-gradient(135deg, #c2476f, #9d2f58); }
+        .lm-tr:not(.head):nth-child(even) { background: rgba(42,95,122,.05); }
+        .lm-tr b { color: var(--primary-dark); }
+        .lm-tr .g { color: var(--c-green); font-weight: 800; }
+        .lm-disclaimer { font-size: .76rem; line-height: 1.8; color: #7a5a14; background: #fef9e7; border: 1px dashed var(--accent-gold);
+            padding: 12px 14px; border-radius: 14px; }
+
+        /* ===== تحسين عرض النتائج ===== */
+        .headline-box .sub-note { display: block; margin-top: 6px; font-size: .78rem; font-weight: 600; opacity: .85; }
+        .quick-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+        .quick-chips:empty { display: none; }
+        .qc { padding: 12px 14px; border-radius: 16px; display: flex; flex-direction: column; gap: 4px; animation: riseIn .5s both;
+            border: 1.5px solid transparent; }
+        .qc span { font-size: .74rem; font-weight: 700; color: var(--text-mid); }
+        .qc b { font-size: 1.05rem; font-weight: 800; color: var(--primary-dark); }
+        .qc.c1 { background: rgba(20,184,166,.12); border-color: rgba(20,184,166,.35); }
+        .qc.c2 { background: rgba(74,144,166,.12); border-color: rgba(74,144,166,.35); }
+        .qc.c3 { background: var(--c-amber-bg); border-color: rgba(224,138,30,.4); }
+        .qc.c4 { background: rgba(199,154,62,.12); border-color: rgba(199,154,62,.4); }
+        .meter-wrap { margin-top: 12px; }
+        .meter { display: flex; height: 12px; border-radius: 10px; overflow: hidden; background: rgba(42,95,122,.12); direction: rtl; }
+        .meter i { display: block; height: 100%; transition: width .9s cubic-bezier(.2,.8,.2,1); }
+        .m-act { background: linear-gradient(90deg, var(--c-teal), var(--c-green)); }
+        .m-buy { background: repeating-linear-gradient(135deg, var(--c-amber), var(--c-amber) 6px, #f1a94a 6px, #f1a94a 12px); }
+        .meter-leg { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: .72rem; font-weight: 600; color: var(--text-mid); }
+        .meter-leg .d { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-left: 5px; vertical-align: -1px; }
+        .d.act { background: var(--c-green); } .d.buy { background: var(--c-amber); } .d.req { background: rgba(42,95,122,.25); }
+        .plan-law, .lm-full { margin-top: 12px; border-radius: 12px; background: rgba(42,95,122,.05); border: 1px solid rgba(42,95,122,.12); overflow: hidden; }
+        .plan-law summary, .lm-full summary { cursor: pointer; padding: 10px 14px; font-size: .8rem; font-weight: 800; color: var(--primary-dark); list-style: none; }
+        .plan-law summary::-webkit-details-marker, .lm-full summary::-webkit-details-marker { display: none; }
+        .plan-law summary::after, .lm-full summary::after { content: "﹀"; float: left; transition: transform .25s; }
+        .plan-law[open] summary::after, .lm-full[open] summary::after { transform: rotate(180deg); }
+        .plan-law .pl-h { padding: 0 14px; font-weight: 800; font-size: .78rem; color: var(--accent-gold); margin-top: 4px; }
+        .plan-law .pl-t { padding: 4px 14px 12px; font-size: .8rem; line-height: 1.9; color: var(--text-dark); white-space: normal; }
+        .lm-text { font-size: .84rem; line-height: 2; color: var(--text-dark); }
+        .lm-text p { margin-bottom: 8px; } .lm-text b { color: var(--primary-dark); }
+        .lm-full .lm-text { padding: 4px 14px 14px; }
+        .lm-src { font-size: .72rem; font-weight: 700; color: var(--text-light); margin-top: 6px; }
+        .lm-stat + .lm-stat b { font-size: 1.6rem; color: var(--c-amber); }
+
+        /* ===== إصلاحات الأداء والتجربة (نسخة التحسين) ===== */
+        html { -webkit-text-size-adjust: 100%; }
+        body.modal-open { overflow: hidden; }
+        .card:hover { transform: none; }                       /* لا نحرّك بطاقات النموذج عند المرور */
+        .card, .plan-card, .headline-box { animation-duration: .35s; }
+        .plan-card { contain: layout paint; }
+        input, select { font-size: 16px; }                     /* يمنع تكبير iOS التلقائي عند التركيز */
+        input:focus, select:focus { transform: none; }
+        input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+        input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        :focus-visible { outline: 3px solid rgba(20,184,166,.55); outline-offset: 2px; }
+        .gender-opt:focus-within { border-color: var(--c-teal); box-shadow: 0 0 0 3px rgba(20,184,166,.2); }
+        .gender-opt.active { color: #fff; background: linear-gradient(145deg, var(--primary-mid), var(--primary-dark)); }
+        #genderFemaleLbl.active { background: linear-gradient(145deg, #c2476f, #9d2f58); border-color: #9d2f58; }
+        .svc-note.warn { color: #b03a2e; font-weight: 700; }
+        .svc-total.warn { border-color: rgba(214,69,93,.5); background: var(--c-red-bg); }
+        .svc-total.warn b { color: var(--c-red); }
+        .modal-box { display: flex; flex-direction: column; overflow: hidden; }
+        .modal-head { position: relative; flex-shrink: 0; z-index: 5; }
+        .modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+        .lm-sw { top: 0 !important; box-shadow: 0 -22px 0 0 #fff, 0 8px 0 0 #fff !important; }
+        .modal-close { flex-shrink: 0; width: 40px; height: 40px; }
+        .modal-body.lm { padding-top: 0; padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
+        .lm-sw { margin-top: 0; border-radius: 0 0 14px 14px; }
+        .plan-row { gap: 12px; }
+        .plan-row b { text-align: left; }
+        .plan-card.best { transform: none; }
+        .toast-err { position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); background: #b03a2e; color: #fff;
+            padding: 12px 22px; border-radius: 12px; font-size: .85rem; font-weight: 700; z-index: 999; box-shadow: 0 6px 24px rgba(0,0,0,.2);
+            width: max-content; max-width: calc(100vw - 32px); text-align: center; transition: opacity .3s; }
+        @media (max-width: 500px) {
+            .app-header .app-title h1 { font-size: 1.12rem; }
+            .lm-tr { font-size: .76rem; } .lm-tr > * { padding: 9px 4px; }
+            .qc b { font-size: .95rem; }
+        }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .confetti { display: none; } }
+    /* ===== الفحص النهائي: إصلاحات التصميم والتوافق ===== */
+        /* أسهم القوائم: لا نخفيها بعد التعبئة، ولا نكرّرها في قائمة الأشهر */
+        select.filled { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0l6 6 6-6z' fill='%231f9d6b'/%3E%3C/svg%3E"); }
+        .ym-select select.input-text, .ym-select select.input-text.filled { background-image: none; }
+
+        /* أزرار الجنس: إخفاء بصري فقط ليبقى الاختيار بلوحة المفاتيح ممكناً */
+        .gender-opt { position: relative; }
+        .gender-opt input { display: block; position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+
+        /* توافق مع المتصفحات الأقدم (بدون color-mix / :has) */
+        #gateYes:hover { border-color: #1f9d6b; background: rgba(31,157,107,.08); }
+        #gateNo:hover  { border-color: #e08a1e; background: rgba(224,138,30,.08); }
+        #gateYes.active { border-color: #1f9d6b; background: linear-gradient(145deg, #1f9d6b, #15704c); box-shadow: 0 10px 22px rgba(31,157,107,.4); }
+        #gateNo.active  { border-color: #e08a1e; background: linear-gradient(145deg, #e08a1e, #a35f0f); box-shadow: 0 10px 22px rgba(224,138,30,.4); }
+        .plan-card.st-ok   { border-color: var(--c-green); background: linear-gradient(180deg, var(--c-green-bg), transparent 45%); }
+        .plan-card.st-warn { border-color: var(--c-amber); background: linear-gradient(180deg, var(--c-amber-bg), transparent 45%); }
+        .plan-card.st-bad  { border-color: var(--c-red);   background: linear-gradient(180deg, var(--c-red-bg), transparent 45%); }
+        .plan-card.best.st-ok, .plan-card.best.st-warn, .plan-card.best.st-bad { border-color: var(--accent-gold); }
+
+        /* أهداف لمس أكبر */
+        .icon-btn { width: 44px; height: 44px; }
+        .svc-top .svc-help-btn { width: 40px; height: 40px; font-size: .95rem; }
+
+        /* رسالة الخطأ لا تعترض اللمس بعد اختفائها */
+        .toast-err { pointer-events: none; }
+
+        /* الأزرار على الشاشات الضيقة: لا قص للنص */
+        @media (max-width: 420px) {
+            .actions { flex-wrap: wrap; }
+            .actions .btn-primary, .actions .btn-ghost { flex: 1 1 100%; }
+            .actions .btn-ghost { height: 44px; }
+            .app-header { padding: 18px 14px; }
+        }
+            /* قسم السنوات والأشهر: تنسيق موحّد */
+        .svc-ym { align-items: end; }
+        .ym-field .input-text { height: 54px; font-size: 1.05rem; font-weight: 800; text-align: right; }
+        .ym-select .input-text { background-color: #fff; }
+        .ym-select select.input-text:focus, .ym-field input.input-text:focus { outline: none; border-color: var(--accent-gold); box-shadow: 0 0 0 4px rgba(199,154,62,.18); }
+        .svc-total b { font-size: 1.05rem; }
+        @media (max-width: 360px) { .svc-ym { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 
@@ -1144,14 +1458,26 @@
                 <div class="form-group" id="serviceBlock">
                     <div class="form-label">
                         <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg>
-                        عدد أشهر الخدمة المضمونة <span class="required">*</span>
+                        مدة الخدمة المضمونة <span class="required">*</span>
                     </div>
-                    <div class="svc-wrapper">
-                        <input type="number" class="input-text" id="svcMonths" placeholder="مثال: 240 شهر" min="0" max="700" />
+                    <div class="svc-top">
+                        <div class="svc-modes" role="tablist" aria-label="طريقة إدخال الخدمة">
+                            <button type="button" class="svc-tab active" data-mode="months" role="tab">بالأشهر</button>
+                            <button type="button" class="svc-tab" data-mode="years" role="tab">بالسنوات والأشهر</button>
+                        </div>
                         <button class="svc-help-btn" id="svcHelpBtn" type="button" aria-label="مساعدة">؟</button>
                     </div>
+                    <div class="svc-wrapper" id="svcMonthsWrap">
+                        <input type="number" inputmode="numeric" class="input-text" id="svcMonths" placeholder="مثال: 240" min="0" max="700" />
+                        <span class="svc-unit">شهر</span>
+                    </div>
+                    <div class="svc-ym" id="svcYM" hidden>
+                        <label class="ym-field"><span class="ym-cap">السنوات (اكتب الرقم)</span><div class="ym-box"><input type="number" inputmode="numeric" class="input-text" id="svcYears" placeholder="0" min="0" max="58" /><span class="svc-unit">سنة</span></div></label>
+                        <label class="ym-field ym-select"><span class="ym-cap">الأشهر (اختر من 0 إلى 11)</span><div class="ym-box"><select class="input-text" id="svcExtraMonths" aria-label="عدد الأشهر الإضافية (0 إلى 11)"><option value="0">بدون أشهر</option><option value="1">شهر واحد</option><option value="2">شهران</option><option value="3">3 أشهر</option><option value="4">4 أشهر</option><option value="5">5 أشهر</option><option value="6">6 أشهر</option><option value="7">7 أشهر</option><option value="8">8 أشهر</option><option value="9">9 أشهر</option><option value="10">10 أشهر</option><option value="11">11 شهراً</option></select></div></label>
+                    </div>
                     <div id="svcHint" class="svc-hint"></div>
-                    <div style="font-size:0.72rem;color:var(--text-light);margin-top:6px;">أدخل عدد الأشهر الكاملة المسجلة لك في الضمان الاجتماعي (مثلاً: 240 شهر = 20 سنة).</div>
+                    <div class="svc-total" id="svcTotal" aria-live="polite"></div>
+                    <div class="svc-note">خانة الأشهر من 0 إلى 11 (كل 12 شهر = سنة). أدخل المدة المسجلة لك في الضمان الاجتماعي.</div>
                 </div>
 
                 <!-- ملاحظة "لا" -->
@@ -1193,6 +1519,7 @@
 
                     <!-- عنوان النتيجة -->
                     <div class="headline-box" id="headline"></div>
+                    <div class="quick-chips" id="quickChips"></div>
 
                     <!-- رابط القانون -->
                     <button class="legal-link-btn" id="legalBtn2">
@@ -1216,17 +1543,22 @@
             </div>
         </div>
 
-        <!-- ===== فيسبوك ===== -->
+        <!-- ===== المزيد من المعلومات / فيسبوك ===== -->
         <div class="fb-section">
-            <div class="fb-inner">
-                <svg class="fb-icon" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.095 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.313 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.095 24 18.1 24 12.073z"/></svg>
-                <div class="fb-text">
-                    <p class="fb-title">للمزيد من المعلومات، تابع صفحتنا على فيسبوك</p>
-                    <p class="fb-name">التقاعد الاختياري العراقي</p>
-                </div>
-                <a class="fb-btn" href="https://www.facebook.com/share/1bDWTYCQPM/" target="_blank" rel="noopener">
-                    تابعنا
-                </a>
+            <div class="more-head"><span class="more-dot"></span>المزيد من المعلومات</div>
+            <a class="fb-card" href="https://www.facebook.com/share/1bDWTYCQPM/" target="_blank" rel="noopener">
+                <span class="fb-icon-wrap">
+                    <svg viewBox="0 0 24 24" fill="#fff"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.095 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.313 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.095 24 18.1 24 12.073z"/></svg>
+                </span>
+                <span class="fb-text">
+                    <span class="fb-title">تابع صفحتنا على فيسبوك</span>
+                    <span class="fb-name">التقاعد الاختياري العراقي</span>
+                </span>
+                <span class="fb-btn">تابعنا ‹</span>
+            </a>
+            <div class="more-chips">
+                <button type="button" class="chip" onclick="document.getElementById('legalBtn').click()">⚖️ الإطار القانوني</button>
+                <a class="chip" href="https://msndbw.github.io/retirement-calculator/" target="_blank" rel="noopener">🧮 حاسبة التقاعد</a>
             </div>
         </div>
 
@@ -1243,113 +1575,61 @@
     </div>
 
     <!-- ===== MODAL: القانون ===== -->
-    <div class="modal-overlay" id="legalModal">
+    <div class="modal-overlay" id="legalModal" role="dialog" aria-modal="true" aria-label="الإطار القانوني">
         <div class="modal-box">
             <div class="modal-head">
                 <svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:#fff;stroke-width:2;fill:none;"><path d="M12 3v18M5 8l-3 6a4 4 0 0 0 8 0l-3-6zm14 0l-3 6a4 4 0 0 0 8 0l-3-6zM3 8h6M15 8h6M7 21h10"/></svg>
                 <h3>الإطار القانوني — قانون رقم (18) لسنة 2023</h3>
-                <button class="modal-close" data-close="legalModal">✕</button>
+                <button class="modal-close" data-close="legalModal" aria-label="إغلاق">✕</button>
             </div>
-            <div class="modal-body">
-
-                <!-- ما هو شراء الخدمة -->
-                <div class="law-section">
-                    <h4><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M12 8.2v.1M12 11v5.2"/></svg> ما هو شراء الخدمة؟</h4>
-                    <div class="law-explain-box">
-                        <p>شراء الخدمة هو <strong>حق قانوني</strong> يتيح للمشترك في الضمان الاجتماعي إضافة مدة خدمة حتى يكمل الحد الأدنى المطلوب للإحالة إلى التقاعد.</p>
-                        <div class="law-explain-simple">
-                            <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/></svg>
-                            <span>إذا بلغت سن التقاعد وكان لديك <strong>نقص في مدة الخدمة</strong>، يمكنك شراء مدة خدمة (بحد أقصى <strong>خمس سنوات</strong>) لإكمال شروط التقاعد.</span>
-                        </div>
-                    </div>
+            <div class="modal-body lm">
+                <div class="lm-sw" role="tablist" aria-label="اختر الجنس">
+                    <button type="button" class="lm-sw-btn active" data-g="male">👨 الرجل</button>
+                    <button type="button" class="lm-sw-btn" data-g="female">👩 المرأة</button>
                 </div>
 
-                <!-- المادة 29 -->
-                <div class="law-section">
-                    <h4><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l-3 6a4 4 0 0 0 8 0l-3-6zm14 0l-3 6a4 4 0 0 0 8 0l-3-6zM3 8h6M15 8h6M7 21h10"/></svg> المادة (29) — حالات استحقاق الراتب التقاعدي</h4>
-                    <p class="law-sub">يستحق المضمون راتباً تقاعدياً في إحدى الحالات الآتية:</p>
-                    <div class="law-grid">
-                        <div class="law-card">
-                            <div class="gender-tag male-tag">👨 الرجل</div>
-                            <div class="item"><span class="age">63 سنة</span><span class="svc">خدمة ≥ 15 سنة</span></div>
-                            <div class="item"><span class="age">60 سنة</span><span class="svc">خدمة ≥ 20 سنة</span></div>
-                            <div class="item"><span class="age">50 سنة</span><span class="svc">خدمة ≥ 30 سنة</span></div>
-                        </div>
-                        <div class="law-card female">
-                            <div class="gender-tag female-tag">👩 المرأة</div>
-                            <div class="item"><span class="age">58 سنة</span><span class="svc">خدمة ≥ 15 سنة</span></div>
-                            <div class="item"><span class="age">55 سنة</span><span class="svc">خدمة ≥ 20 سنة</span></div>
-                            <div class="item"><span class="age">50 سنة</span><span class="svc">خدمة ≥ 25 سنة</span></div>
-                        </div>
-                    </div>
-                </div>
+                <section class="lm-sec">
+                    <h4><span class="lm-art">فكرة عامة</span> ما هو شراء الخدمة؟</h4>
+                    <p class="lm-p">حق قانوني يتيح للمضمون الذي بلغ السن التقاعدي ولم يُكمل مدة الخدمة المطلوبة أن <strong>يشتري المدة الناقصة</strong> لإكمال شروط الراتب التقاعدي.</p>
+                    <div class="lm-stat"><b>5</b><span>سنوات<br>الحد الأقصى لمدة الشراء (م33 أولاً)</span></div>
+                    <div class="lm-stat"><b>17%</b><span>اشتراك المدة المشتراة (حصة المضمون + صاحب العمل) من معدل أجر آخر 5 سنوات، وبما لا يقل عن الحد الأدنى للأجر (م33 ثانياً)</span></div>
+                </section>
 
-                <!-- المادة 33 -->
-                <div class="law-section">
-                    <h4><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/><path d="M2 3h2l2.6 12.6a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 7H6"/></svg> المادة (33) — شراء الخدمة</h4>
-                    <div class="law-highlight">
-                        يجوز للمضمون الذي بلغ السن التقاعدي وليس لديه خدمة كافية للتقاعد، شراء خدمة أو إضافة خدمة وفق الضوابط القانونية، على أن لا تتجاوز مدة شراء الخدمة <strong>خمس سنوات</strong>.
-                    </div>
-                </div>
+                <section class="lm-sec">
+                    <h4><span class="lm-art">م (29)</span> متى يستحق الراتب التقاعدي؟</h4>
+                    <p class="lm-p">يستحق المضمون راتباً تقاعدياً عند بلوغ السن المحدد مع مدة خدمة مضمونة لا تقل عن:</p>
+                    <div class="lm-list" id="lm29"></div>
+                    <details class="lm-full"><summary>📜 النص الحرفي للمادة (29)</summary><div class="lm-text"><p>يستحق المضمون والاشخاص المضمونين سابقا راتبا تقاعديا في احدى الحالات الاتية :</p><p><b>أولاً:</b> اذا اكمل الرجل (63) الثالثة والستين من العمر وكانت له خدمة لا تقل عن (15) خمس عشرة سنة .</p><p><b>ثانياً:</b> اذا اكملت المراة (58) الثامنة والخمسين من العمر وكانت لها خدمة مضمونة لا تقل عن (15) خمس عشرة سنة .</p><p><b>ثالثاً:</b> اذا اكمل الرجل (60) الستين من العمر وكانت له خدمة مضمونة لا تقل عن (20) عشرين سنة .</p><p><b>رابعاً:</b> اذا اكملت المراة (55) خمسة وخمسين من العمر وكانت لها خدمة مضمونة لا تقل عن (20) عشرين سنة .</p><p><b>خامساً:</b> اذا اكمل الرجل (50) الخمسين من العمر وكانت له خدمة مضمونة لا تقل عن (30) ثلاثين سنة .</p><p><b>سادساً:</b> اذا اكملت المراة (50) الخمسين من العمر وكانت لها خدمة مضمونة لا تقل عن (25) خمسة وعشرين سنة .</p><div class="lm-src">— قانون التقاعد والضمان الاجتماعي للعمال رقم 18 لسنة 2023</div></div></details>
+                </section>
 
-                <!-- شروط الشراء -->
-                <div class="law-section">
-                    <h4><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4M21 12v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/></svg> شروط شراء الخدمة بحسب السن والجنس</h4>
-                    <p class="law-sub">يُشترط لاستخدام حق شراء الخدمة توفر حد أدنى من الخدمة الفعلية:</p>
-                    <div class="law-grid">
-                        <div class="law-card">
-                            <div class="gender-tag male-tag">👨 الرجل</div>
-                            <div class="item">
-                                <span class="age">63 سنة</span>
-                                <span class="svc">خدمة فعلية ≥ 10 سنوات</span>
-                            </div>
-                            <div class="item-note">يمكن شراء حتى 5 سنوات للوصول إلى 15 سنة</div>
-                            <div class="item">
-                                <span class="age">60 – 62 سنة</span>
-                                <span class="svc">خدمة فعلية ≥ 15 سنة</span>
-                            </div>
-                            <div class="item-note">يمكن شراء حتى 5 سنوات للوصول إلى 20 سنة</div>
-                            <div class="item">
-                                <span class="age">50 – 59 سنة</span>
-                                <span class="svc">خدمة فعلية ≥ 25 سنة</span>
-                            </div>
-                            <div class="item-note">يمكن شراء حتى 5 سنوات للوصول إلى 30 سنة</div>
-                        </div>
-                        <div class="law-card female">
-                            <div class="gender-tag female-tag">👩 المرأة</div>
-                            <div class="item">
-                                <span class="age">58 سنة</span>
-                                <span class="svc">خدمة فعلية ≥ 10 سنوات</span>
-                            </div>
-                            <div class="item-note">يمكن شراء حتى 5 سنوات للوصول إلى 15 سنة</div>
-                            <div class="item">
-                                <span class="age">55 – 57 سنة</span>
-                                <span class="svc">خدمة فعلية ≥ 15 سنة</span>
-                            </div>
-                            <div class="item-note">يمكن شراء حتى 5 سنوات للوصول إلى 20 سنة</div>
-                            <div class="item">
-                                <span class="age">50 – 54 سنة</span>
-                                <span class="svc">خدمة فعلية ≥ 20 سنة</span>
-                            </div>
-                            <div class="item-note">يمكن شراء حتى 5 سنوات للوصول إلى 25 سنة</div>
-                        </div>
-                    </div>
-                </div>
+                <section class="lm-sec">
+                    <h4><span class="lm-art">م (33)</span> شراء الخدمة</h4>
+                    <div class="lm-quote lm-text"><p>للمضمون الذي بلغ السن التقاعدي وفقا لنص المادة (29) من هذا القانون ، وليس لديه الخدمة التي تؤهله للحصول على الراتب التقاعدي شراء الخدمة او اضافة خدمة عمالية غير مضمونة ، او خدمة غير مشمولة باحكام هذا القانون وفقا للشروط الاتية :</p><p><b>أولاً:</b> ان لا تتجاوز مدة شراء الخدمة المضافة على (5) خمس سنوات .</p><p><b>ثانياً:</b> ان يسدد اشتراكات الخدمة التي جرى شراؤها عن حصته وحصة صاحب العمل البالغة (17%) سبعة عشر من المائة محسوبة على اساس معدل اجره للسنوات الخمس الاخيرة المسدد عنها مبالغ الاشتراكات وعلى ان لا يقل عن الحد الادنى لاجر العامل .</p><div class="lm-src">— قانون التقاعد والضمان الاجتماعي للعمال رقم 18 لسنة 2023</div></div>
+                    <p class="lm-p" style="margin-top:12px">ونتيجة لسقف الشراء (5 سنوات)، يجب ألا يزيد النقص في خدمتك عن 5 سنوات، أي أن أقل خدمة تتيح لك الشراء هي:</p>
+                    <div class="lm-table" id="lm33"></div>
+                </section>
 
+                <div class="lm-disclaimer">⚠️ هذا ملخّص مبسّط للتوضيح، ولا يغني عن النص الرسمي المنشور في الوقائع العراقية. المرجع النهائي هو دائرة التقاعد والضمان الاجتماعي للعمال.</div>
             </div>
         </div>
     </div>
 
     <!-- ===== MODAL: مساعدة الخدمة ===== -->
-    <div class="modal-overlay" id="helpModal">
+    <div class="modal-overlay" id="helpModal" role="dialog" aria-modal="true" aria-label="طريقة إدخال الخدمة">
         <div class="modal-box">
             <div class="modal-head">
                 <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:#fff;stroke-width:2;fill:none;"><circle cx="12" cy="12" r="9.2"/><path d="M12 8.2v.1M12 11v5.2"/></svg>
                 <h3>طريقة إدخال الخدمة</h3>
-                <button class="modal-close" data-close="helpModal">✕</button>
+                <button class="modal-close" data-close="helpModal" aria-label="إغلاق">✕</button>
             </div>
             <div class="modal-body">
-                <p style="font-size:0.85rem;color:var(--text-mid);margin-bottom:12px;">أدخل عدد <strong>الأشهر الكاملة</strong> المسجلة لك في الضمان الاجتماعي (وليس السنوات). فيما يلي أمثلة شائعة:</p>
+                <p style="font-size:0.9rem;color:var(--text-mid);margin-bottom:10px;">أدخل مدة خدمتك المسجلة في الضمان بإحدى طريقتين:</p>
+                <div class="help-grid" style="margin-bottom:12px;">
+                    <div class="row"><span><strong>بالأشهر</strong></span><b>اكتب العدد الكلي مثل 89</b></div>
+                    <div class="row"><span><strong>بالسنوات والأشهر</strong></span><b>اكتب السنوات، واختر الأشهر</b></div>
+                </div>
+                <div class="law-note" style="margin-bottom:14px;"><strong>مثال:</strong> خدمتك 7 سنوات و5 أشهر ← اكتب <strong>7</strong> في السنوات، واختر <strong>5 أشهر</strong> من القائمة، فيكون المجموع <strong>89 شهراً</strong> (7 × 12 + 5).<br>القائمة تبدأ من 0 (بدون أشهر إضافية) حتى 12، وما تختاره يُضاف إلى الحساب كما هو.</div>
+                <p style="font-size:0.85rem;color:var(--text-mid);margin-bottom:10px;">جدول سريع للتحويل بين الأشهر والسنوات:</p>
                 <div class="help-grid">
                     <div class="row"><span>60 شهر</span><b>= 5 سنوات</b></div>
                     <div class="row"><span>120 شهر</span><b>= 10 سنوات</b></div>
@@ -1368,6 +1648,16 @@
         /* ════════════════════════════════════════════════════════════
            BUSINESS LOGIC (نفس المحرك القانوني الأصلي)
            ════════════════════════════════════════════════════════════ */
+        /* نص المادة (29) لكل حالة — يُعرض في «السند القانوني» */
+        window.LAW_TEXT = {
+            male_15:   { n: 'أولاً',   text: 'إذا أكمل الرجل (63) الثالثة والستين من العمر وكانت له خدمة لا تقل عن (15) خمس عشرة سنة.' },
+            female_15: { n: 'ثانياً',  text: 'إذا أكملت المرأة (58) الثامنة والخمسين من العمر وكانت لها خدمة مضمونة لا تقل عن (15) خمس عشرة سنة.' },
+            male_20:   { n: 'ثالثاً',  text: 'إذا أكمل الرجل (60) الستين من العمر وكانت له خدمة مضمونة لا تقل عن (20) عشرين سنة.' },
+            female_20: { n: 'رابعاً',  text: 'إذا أكملت المرأة (55) خمسة وخمسين من العمر وكانت لها خدمة مضمونة لا تقل عن (20) عشرين سنة.' },
+            male_30:   { n: 'خامساً',  text: 'إذا أكمل الرجل (50) الخمسين من العمر وكانت له خدمة مضمونة لا تقل عن (30) ثلاثين سنة.' },
+            female_25: { n: 'سادساً',  text: 'إذا أكملت المرأة (50) الخمسين من العمر وكانت لها خدمة مضمونة لا تقل عن (25) خمسة وعشرين سنة.' }
+        };
+
         const LawEngine = (function() {
 
             /*
@@ -1424,20 +1714,22 @@
             function formatYM(totalMonths) {
                 totalMonths = Math.max(0, Math.round(totalMonths));
                 const y = Math.floor(totalMonths / 12), m = totalMonths % 12;
-                if (y <= 0) return `${m} شهر`;
-                if (m <= 0) return `${y} سنة`;
-                return `${y} سنة و${m} شهر`;
+                const yT = n => n === 1 ? 'سنة' : n === 2 ? 'سنتان' : (n >= 3 && n <= 10) ? `${n} سنوات` : `${n} سنة`;
+                const mT = n => n === 1 ? 'شهر' : n === 2 ? 'شهران' : (n >= 3 && n <= 10) ? `${n} أشهر` : `${n} شهراً`;
+                if (y <= 0) return mT(m);
+                if (m <= 0) return yT(y);
+                return `${yT(y)} و${mT(m)}`;
             }
 
             /*
              * تقييم خطة واحدة لسن تقاعد محدد (age) ضمن النطاق
              * يُستدعى لكل سن من بداية النطاق حتى نهايته للعثور على الأمثل
              */
-            function evaluateSingleAge(t, targetAge, birthDate, currentServiceMonths, today) {
+            function evaluateSingleAge(t, targetAge, birthDate, currentServiceMonths, today, isLast) {
                 const startDate  = addYears(birthDate, targetAge);
                 const exitDate   = addYears(birthDate, t.ageMax + 1);
                 const alreadyStarted = today.getTime() >= startDate.getTime();
-                const expired        = today.getTime() >= exitDate.getTime();
+                const expired        = !isLast && today.getTime() >= exitDate.getTime(); // آخر نطاق (63 رجل / 58 امرأة) لا سقف له
                 const monthsUntil    = alreadyStarted ? 0 : monthsBetween(today, startDate);
                 const requiredMonths = t.years * 12;
 
@@ -1457,7 +1749,7 @@
                     } else if (deficit > MAX_PURCHASE_MONTHS) {
                         // النقص يتجاوز 5 سنوات — لا يمكن الشراء
                         status = 'cannot_buy';
-                        failReason = `النقص (${formatYM(deficit)}) يتجاوز الحد القانوني للشراء (5 سنوات)`;
+                        failReason = `النقص (${formatYM(deficit)}) يتجاوز الحد القانوني للشراء (5 سنوات — م33 أولاً)`;
                         purchaseMonths = 0;
                     } else if (projectedService < t.minActual) {
                         // النقص ضمن 5 سنوات لكن الخدمة الفعلية أقل من الحد الأدنى المطلوب
@@ -1502,11 +1794,11 @@
 
                 const plans = [];
 
-                thresholds.forEach(t => {
+                thresholds.forEach((t, idx) => {
                     // اختبار كل سن ضمن النطاق للعثور على أفضل نتيجة
                     let bestPlan = null;
                     for (let age = t.age; age <= t.ageMax; age++) {
-                        const p = evaluateSingleAge(t, age, birthDate, currentServiceMonths, today);
+                        const p = evaluateSingleAge(t, age, birthDate, currentServiceMonths, today, idx === thresholds.length - 1);
                         // توقف عند أول سن يتيح ok أو can_buy
                         if (hasService && (p.status === 'ok' || p.status === 'can_buy')) {
                             bestPlan = p;
@@ -1537,23 +1829,33 @@
         (function() {
 
             // ---- مودالات ----
-            function openModal(id) { document.getElementById(id).classList.add('show'); }
-
-            function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+            let lastFocus = null;
+            function openModal(id) {
+                lastFocus = document.activeElement;
+                const m = document.getElementById(id);
+                m.classList.add('show'); document.body.classList.add('modal-open');
+                const box = m.querySelector('.modal-body'); if (box) box.scrollTop = 0;
+                const c = m.querySelector('.modal-close'); if (c) c.focus({ preventScroll: true });
+            }
+            function closeModal(id) {
+                document.getElementById(id).classList.remove('show');
+                if (!document.querySelector('.modal-overlay.show')) document.body.classList.remove('modal-open');
+                if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+            }
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') document.querySelectorAll('.modal-overlay.show').forEach(o => closeModal(o.id));
+            });
             document.getElementById('legalBtn').onclick = () => openModal('legalModal');
             document.getElementById('legalBtn2').onclick = () => openModal('legalModal');
             document.getElementById('svcHelpBtn').onclick = () => openModal('helpModal');
             document.querySelectorAll('.modal-close').forEach(b => b.onclick = () => closeModal(b.dataset.close));
-            document.querySelectorAll('.modal-overlay').forEach(o => o.addEventListener('click', e => { if (e
-                        .target === o) o.classList.remove('show'); }));
+            document.querySelectorAll('.modal-overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) closeModal(o.id); }));
 
             // ---- تعبئة حقول التاريخ ----
             const dDay = document.getElementById('bDay'),
                 dMonth = document.getElementById('bMonth'),
                 dYear = document.getElementById('bYear');
-            const MONTHS = ['الشهر 1', 'الشهر 2', 'الشهر 3', 'الشهر 4', 'الشهر 5', 'الشهر 6',
-                'الشهر 7', 'الشهر 8', 'الشهر 9', 'الشهر 10', 'الشهر 11', 'الشهر 12'
-            ];
+            const MONTHS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
 
             function fillSelect(sel, items, placeholder) {
                 sel.innerHTML = `<option value="">${placeholder}</option>` + items.map(i =>
@@ -1561,15 +1863,16 @@
             }
             const thisYear = new Date().getFullYear();
             fillSelect(dMonth, MONTHS.map((m, i) => ({ v: i + 1, t: m })), 'الشهر');
-            fillSelect(dYear, Array.from({ length: 66 }, (_, i) => thisYear - 15 - i).map(y => ({ v: y, t: y })), 'السنة');
+            fillSelect(dYear, Array.from({ length: 63 }, (_, i) => thisYear - 18 - i).map(y => ({ v: y, t: y })), 'السنة');
 
             function refreshDays() {
                 const m = +dMonth.value,
-                    y = +dYear.value || thisYear;
+                    y = +dYear.value || 2000; /* سنة كبيسة افتراضياً كي يظهر 29 شباط قبل اختيار السنة */
                 const max = (m >= 1 && m <= 12) ? new Date(y, m, 0).getDate() : 31;
                 const keep = dDay.value;
                 fillSelect(dDay, Array.from({ length: max }, (_, i) => i + 1).map(d => ({ v: d, t: d })), 'اليوم');
                 if (keep && +keep <= max) dDay.value = keep;
+                dDay.classList.toggle('filled', !!dDay.value);
             }
             refreshDays();
             dMonth.addEventListener('change', refreshDays);
@@ -1647,6 +1950,7 @@
                 document.getElementById('results').classList.remove('show');
                 if (p === 'no') {
                     svcInput.value = '';
+                    svcInput.dispatchEvent(new Event('input', { bubbles: true }));
                     svcHint.classList.remove('show');
                     checkAgeWarning();
                 }
@@ -1690,8 +1994,8 @@
                 if (!el) {
                     el = document.createElement('div');
                     el.id = 'fieldError';
-                    el.style.cssText =
-                        'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#b03a2e;color:#fff;padding:12px 24px;border-radius:12px;font-size:0.85rem;font-weight:700;z-index:999;box-shadow:0 6px 24px rgba(0,0,0,0.2);max-width:340px;text-align:center;direction:rtl;font-family:inherit;';
+                    el.className = 'toast-err';
+                    el.setAttribute('role', 'alert');
                     document.body.appendChild(el);
                 }
                 el.textContent = msg;
@@ -1716,13 +2020,13 @@
                     showFieldError('يرجى تحديد الجنس (ذكر أو أنثى).');
                     return false;
                 }
-                if (path === 'yes' && (svcInput.value === '' || +svcInput.value < 0)) {
-                    svcInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    showFieldError('يرجى إدخال عدد أشهر الخدمة المضمونة (مثال: 240).');
+                if (path === 'yes' && (svcInput.value === '' || !(+svcInput.value >= 0) || +svcInput.value > 700)) {
+                    serviceBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    showFieldError('يرجى إدخال مدة خدمة صحيحة (من 0 إلى 700 شهر، مثال: 240).');
                     return false;
                 }
-                if (path === 'no' && needsServiceForNo && (svcInput.value === '' || +svcInput.value < 0)) {
-                    svcInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                if (path === 'no' && needsServiceForNo && (svcInput.value === '' || !(+svcInput.value >= 0) || +svcInput.value > 700)) {
+                    serviceBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     showFieldError('بما أن عمرك 50 سنة أو أكثر وغير مشترك حالياً، يرجى إدخال عدد أشهر الخدمة السابقة لإتمام الاحتساب.');
                     return false;
                 }
@@ -1748,6 +2052,7 @@
                 dYear.value = '';
                 refreshDays();
                 svcInput.value = '';
+                svcInput.dispatchEvent(new Event('input', { bubbles: true }));
                 svcHint.classList.remove('show');
                 document.getElementById('results').classList.remove('show');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1764,10 +2069,24 @@
                     label: 'يتطلب معرفة خدمتك للحساب الدقيق' }
             };
 
+            function buildExtra(p) {
+                if (p.expired || p.projectedService == null) return '';
+                const fmt = LawEngine.formatYM, req = p.requiredMonths;
+                const act = Math.min(p.projectedService, req), buy = p.status === 'can_buy' ? p.purchaseMonths : 0;
+                const pa = act / req * 100, pb = Math.min(100 - pa, buy / req * 100);
+                let html = `<div class="meter-wrap"><div class="meter"><i class="m-act" style="width:${pa.toFixed(1)}%"></i><i class="m-buy" style="width:${pb.toFixed(1)}%"></i></div>` +
+                    `<div class="meter-leg"><span><i class="d act"></i>فعلية ${fmt(act)}</span>${buy ? `<span><i class="d buy"></i>شراء ${fmt(buy)}</span>` : ''}<span><i class="d req"></i>المطلوب ${p.requiredYears} سنة</span></div></div>`;
+                const c = (window.LAW_TEXT || {})[gender + '_' + p.requiredYears];
+                let law = '';
+                if (c) law += `<p class="pl-h">المادة (29) — ${c.n}</p><p class="pl-t">${c.text}</p>`;
+                if (p.status === 'can_buy') law += `<p class="pl-h">المادة (33)</p><p class="pl-t">مدة الشراء (${fmt(buy)}) ضمن الحد الأقصى 5 سنوات (أولاً). تُسدَّد اشتراكات المدة المشتراة بنسبة 17% (حصة المضمون وصاحب العمل) محسوبة على معدل أجرك لآخر 5 سنوات المسدد عنها اشتراكات، وبما لا يقل عن الحد الأدنى لأجر العامل (ثانياً).</p>`;
+                return html + (law ? `<details class="plan-law"><summary>⚖️ السند القانوني</summary>${law}</details>` : '');
+            }
+
             function renderResults(evalResult, usesEnteredService) {
                 const { currentAge, plans, recommended, hasService } = evalResult;
 
-                document.getElementById('sumAge').textContent = `${currentAge.years} سنة و${currentAge.months} شهر`;
+                document.getElementById('sumAge').textContent = LawEngine.formatYM(currentAge.years * 12 + currentAge.months);
                 document.getElementById('sumSvc').textContent = usesEnteredService ? LawEngine.formatYM(+svcInput
                     .value) : 'ابتداءً من اليوم';
 
@@ -1786,7 +2105,7 @@
                     headline.className = 'headline-box warn';
                     headline.innerHTML =
                         `<svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/><path d="M2 3h2l2.6 12.6a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 7H6"/></svg>
-                    <div><div class="title">🛒 يحق لك شراء الخدمة</div><div class="desc">عند بلوغك سن ${recommended.age} سنة تحتاج لشراء <strong>${LawEngine.formatYM(recommended.purchaseMonths)}</strong> لتكتمل خدمتك إلى ${recommended.requiredYears} سنة ويحق لك التقاعد.</div></div>`;
+                    <div><div class="title">🛒 يحق لك شراء الخدمة</div><div class="desc">عند بلوغك سن ${recommended.age} سنة تحتاج لشراء <strong>${LawEngine.formatYM(recommended.purchaseMonths)}</strong> لتكتمل خدمتك إلى ${recommended.requiredYears} سنة ويحق لك التقاعد.<br><span class="sub-note">تُسدَّد اشتراكات المدة المشتراة بنسبة 17% من معدل أجرك لآخر 5 سنوات (م33).</span></div></div>`;
                 } else {
                     headline.className = 'headline-box bad';
                     const worstPlan = plans.find(p => !p.expired) || plans[plans.length-1];
@@ -1797,6 +2116,18 @@
                         `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M9 9l6 6M15 9l-6 6"/></svg>
                     <div><div class="title">⚠️ لا يمكنك شراء الخدمة حالياً</div><div class="desc">${reason} استمر بالعمل والاشتراك لتقليل الفجوة، أو راجع دائرة الضمان الاجتماعي.</div></div>`;
                 }
+
+                // ملخص سريع
+                const qc = document.getElementById('quickChips');
+                if (recommended) {
+                    const buyTxt = recommended.purchaseMonths > 0 ? LawEngine.formatYM(recommended.purchaseMonths) : 'لا حاجة للشراء';
+                    const when = recommended.alreadyStarted ? 'بلغته بالفعل' : `${recommended.startDate.getMonth() + 1} / ${recommended.startDate.getFullYear()}`;
+                    qc.innerHTML =
+                        `<div class="qc c1"><span>🎯 سن التقاعد</span><b>${recommended.age} سنة</b></div>` +
+                        `<div class="qc c2"><span>📅 تاريخ بلوغه</span><b>${when}</b></div>` +
+                        `<div class="qc c3"><span>🛒 مدة الشراء</span><b>${buyTxt}</b></div>` +
+                        `<div class="qc c4"><span>⏳ الخدمة المطلوبة</span><b>${recommended.requiredYears} سنة</b></div>`;
+                } else qc.innerHTML = '';
 
                 // بطاقات الخطط
                 const list = document.getElementById('planList');
@@ -1827,13 +2158,14 @@
                             `<div class="plan-status ok"><svg viewBox="0 0 24 24">${meta.icon}</svg><span>لا تحتاج إلى شراء خدمة — ستكون مستوفياً لشروط التقاعد عند هذا السن.</span></div>`;
                     } else if (p.status === 'can_buy') {
                         statusHtml =
-                            `<div class="plan-status warn"><svg viewBox="0 0 24 24">${meta.icon}</svg><span>يمكنك شراء <strong>${LawEngine.formatYM(p.purchaseMonths)}</strong> لتكتمل خدمتك إلى ${p.requiredYears} سنة ويحق لك التقاعد (خدمتك الفعلية ${LawEngine.formatYM(p.projectedService)} تتجاوز الحد الأدنى المطلوب ${LawEngine.formatYM(p.minActual)}).</span></div>`;
+                            `<div class="plan-status warn"><svg viewBox="0 0 24 24">${meta.icon}</svg><span>يمكنك شراء <strong>${LawEngine.formatYM(p.purchaseMonths)}</strong> لتكتمل خدمتك إلى ${p.requiredYears} سنة ويحق لك التقاعد.${p.alreadyStarted ? '' : ' يتم الشراء بعد بلوغك هذا السن (م33).'}</span></div>`;
                     } else {
                         statusHtml =
                             `<div class="plan-status bad"><svg viewBox="0 0 24 24">${meta.icon}</svg><span>${p.failReason || 'لا يمكنك شراء الخدمة عند هذا السن.'}</span></div>`;
                     }
 
-                    return `<div class="plan-card ${isBest?'best':''} ${p.expired?'expired':''}">
+                    const extraHtml = buildExtra(p);
+                    return `<div class="plan-card st-${p.expired ? 'bad' : meta.cls} ${isBest?'best':''} ${p.expired?'expired':''}">
                         <div class="plan-head">
                             <span class="age-tag">سن التقاعد: ${ageLabel}</span>
                             ${isBest ? '<span class="badge-best">⭐ الأقرب لك</span>' : ''}
@@ -1841,9 +2173,9 @@
                         <div class="plan-body">
                             ${whenHtml}
                             <div class="plan-row"><span>الخدمة المطلوبة قانونياً</span><b>${p.requiredYears} سنة</b></div>
-                            <div class="plan-row"><span>الحد الأدنى للخدمة الفعلية (شرط الشراء)</span><b>${LawEngine.formatYM(p.minActual)}</b></div>
+                            <div class="plan-row"><span>أقل خدمة يمكن معها الشراء (نقص ≤ 5 سنوات)</span><b>${LawEngine.formatYM(p.minActual)}</b></div>
                             ${(!p.expired) ? `<div class="plan-row"><span>خدمتك المتوقعة عند هذا السن</span><b>${LawEngine.formatYM(p.projectedService)}</b></div>` : ''}
-                            ${statusHtml}
+                            ${statusHtml}${extraHtml}
                         </div>
                     </div>`;
                 }).join('');
@@ -1866,5 +2198,179 @@
         })();
     </script>
 
+<script>
+/* تحسينات التفاعل (خفيفة) */
+(function () {
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var bar = document.createElement('div'); bar.id = 'scrollBar'; document.body.appendChild(bar);
+    var ticking = false;
+    addEventListener('scroll', function () {
+        if (ticking) return; ticking = true;
+        requestAnimationFrame(function () {
+            var h = document.documentElement.scrollHeight - innerHeight;
+            bar.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%'; ticking = false;
+        });
+    }, { passive: true });
+
+    function buzz(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
+
+    document.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('.btn-primary, .gate-btn'); if (!b || reduce) return;
+        var r = b.getBoundingClientRect(), s = Math.max(r.width, r.height), d = document.createElement('span');
+        d.className = 'ripple'; d.style.cssText = 'width:' + s + 'px;height:' + s + 'px;left:' + (e.clientX - r.left - s / 2) + 'px;top:' + (e.clientY - r.top - s / 2) + 'px';
+        b.appendChild(d); setTimeout(function () { d.remove(); }, 600); buzz(12);
+    });
+
+    function mark(t) { if (t.matches && t.matches('input:not([type=radio]), select')) t.classList.toggle('filled', t.value !== ''); }
+    document.addEventListener('input', function (e) { mark(e.target); });
+    document.addEventListener('change', function (e) { mark(e.target); });
+
+    function confetti() {
+        if (reduce) return;
+        var cols = ['#c79a3e', '#1f9d6b', '#14b8a6', '#e08a1e', '#4a90a6', '#d6455d'], f = document.createDocumentFragment(), list = [];
+        for (var i = 0; i < 28; i++) {
+            var c = document.createElement('i'); c.className = 'confetti';
+            c.style.cssText = 'left:' + Math.random() * 100 + 'vw;background:' + cols[i % cols.length] +
+                ';animation-duration:' + (1.8 + Math.random() * 1.4) + 's;animation-delay:' + Math.random() * .4 + 's;border-radius:' + (i % 3 ? '2px' : '50%');
+            f.appendChild(c); list.push(c);
+        }
+        document.body.appendChild(f);
+        setTimeout(function () { list.forEach(function (n) { n.remove(); }); }, 3800);
+        buzz([20, 40, 20]);
+    }
+    var hl = document.getElementById('headline'), res = document.getElementById('results');
+    if (hl) new MutationObserver(function () {
+        if (hl.classList.contains('ok') && res.classList.contains('show')) confetti();
+    }).observe(hl, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+
+<script>
+/* مدة الخدمة: بالأشهر أو سنوات+أشهر — بدون إعادة كتابة ما يكتبه المستخدم أثناء الكتابة */
+(function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var mon = $('svcMonths'), yr = $('svcYears'), xm = $('svcExtraMonths'), tot = $('svcTotal');
+    var wrap = $('svcMonthsWrap'), ym = $('svcYM'), MAX = 700, note = document.querySelector('.svc-note');
+    var NOTE = note ? note.textContent : '';
+    var syncing = false;
+
+    function num(v) { var n = parseInt(v, 10); return isNaN(n) ? NaN : n; }
+
+    function render() {
+        var m = num(mon.value), bad = !isNaN(m) && (m > MAX || m < 0);
+        if (isNaN(m)) { tot.classList.remove('show', 'warn'); if (note) { note.textContent = NOTE; note.classList.remove('warn'); } return; }
+        if (bad) {
+            tot.innerHTML = '<span class="t-label">القيمة خارج الحد المسموح</span><b>' + m + ' شهر</b><span class="t-eq">الحد الأقصى ' + MAX + ' شهر (' + Math.floor(MAX / 12) + ' سنة)</span>';
+            tot.classList.add('show', 'warn');
+            if (note) { note.textContent = 'أدخل قيمة بين 0 و ' + MAX + ' شهر.'; note.classList.add('warn'); }
+            return;
+        }
+        var pretty = (typeof LawEngine !== 'undefined' && LawEngine.formatYM) ? LawEngine.formatYM(m) : (Math.floor(m / 12) + ' سنة و ' + (m % 12) + ' شهر');
+        tot.innerHTML = '<span class="t-label">مجموع الخدمة المدخلة</span><b>' + pretty + '</b>' +
+            '<span class="t-eq">= ' + m + ' شهر إجمالاً</span>';
+        tot.classList.remove('warn'); tot.classList.add('show');
+        if (note) { note.textContent = NOTE; note.classList.remove('warn'); }
+    }
+
+    /* يحسب إجمالي الأشهر من حقلي السنوات والأشهر دون تعديل قيمهما أثناء الكتابة */
+    function fromYM() {
+        if (syncing) return;
+        var y = num(yr.value), x = num(xm.value);
+        x = isNaN(x) ? 0 : Math.min(Math.max(x, 0), 11);
+        if (isNaN(y) && x === 0) { mon.value = ''; }
+        else { mon.value = Math.min(MAX, Math.max(0, isNaN(y) ? 0 : y) * 12 + x); }
+        syncing = true;
+        mon.dispatchEvent(new Event('input', { bubbles: true }));
+        syncing = false;
+        render();
+    }
+    /* التصحيح عند مغادرة الحقل فقط: الأشهر 0–11 تُحوَّل لسنوات، والإجمالي لا يتجاوز الحد */
+    function normalizeYM() {
+        var y = num(yr.value), x = num(xm.value);
+        if (isNaN(x)) x = 0;
+        if (isNaN(y)) { fromYM(); return; }
+        if (y < 0) y = 0;
+        if (y * 12 + x > MAX) y = Math.max(0, Math.floor((MAX - x) / 12));
+        yr.value = y;
+        fromYM();
+    }
+    function normalizeMonths() {
+        var m = num(mon.value);
+        if (isNaN(m)) { mon.value = ''; render(); return; }
+        if (m < 0) m = 0; if (m > MAX) m = MAX;
+        mon.value = m; render();
+    }
+    function setMode(mode) {
+        document.querySelectorAll('.svc-tab').forEach(function (t) {
+            var on = t.dataset.mode === mode; t.classList.toggle('active', on); t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        wrap.hidden = mode === 'years'; ym.hidden = mode !== 'years';
+        if (mode === 'years') {
+            var m = num(mon.value);
+            if (!isNaN(m)) { m = Math.min(Math.max(m, 0), MAX); yr.value = Math.floor(m / 12); xm.value = String(m % 12); }
+            else { yr.value = ''; xm.value = '0'; }
+        }
+        render();
+    }
+    document.querySelectorAll('.svc-tab').forEach(function (t) { t.addEventListener('click', function () { setMode(t.dataset.mode); }); });
+    yr.addEventListener('input', function () { if (num(yr.value) > Math.floor(MAX / 12)) yr.value = Math.floor(MAX / 12); if (num(yr.value) < 0) yr.value = 0; fromYM(); }); xm.addEventListener('change', normalizeYM);
+    yr.addEventListener('blur', normalizeYM);
+    mon.addEventListener('input', function () { if (!syncing) render(); });
+    mon.addEventListener('blur', normalizeMonths);
+    yr.max = Math.floor(MAX / 12);
+    if (note) { NOTE = 'اختر الأشهر من 0 إلى 11 (تُضاف إلى السنوات في الحساب). أدخل المدة المسجلة لك في الضمان الاجتماعي.'; note.textContent = NOTE; }
+    $('resetBtn').addEventListener('click', function () {
+        setTimeout(function () {
+            yr.value = ''; xm.value = '0'; mon.value = ''; setMode('months'); render();
+            document.querySelectorAll('.filled').forEach(function (n) { n.classList.remove('filled'); });
+        }, 0);
+    });
+    /* مسح الحقل من الأعلى (مثل تغيير الإجابة إلى «لا») يُحدّث العرض */
+    mon.addEventListener('input', function () { if (mon.value === '') { yr.value = ''; xm.value = '0'; } });
+})();
+</script>
+
+<script>
+/* النصوص القانونية: تُبنى من نفس جداول المحرّك لضمان التطابق */
+(function () {
+    var box = document.querySelector('#legalModal .modal-body');
+    if (!box || typeof LawEngine === 'undefined') return;
+    var T = LawEngine.RETIRE_THRESHOLDS, cur = 'male';
+    var el29 = document.getElementById('lm29'), el33 = document.getElementById('lm33'), sw = box.querySelector('.lm-sw');
+
+    function render() {
+        var list = T[cur], rows = list.slice().reverse(), lastAge = list[list.length - 1].age;
+        box.classList.toggle('is-female', cur === 'female');
+        sw.classList.toggle('female', cur === 'female');
+        el29.innerHTML = rows.map(function (t) {
+            return '<div class="lm-row"><div class="lm-age">' + t.age + '<small>سنة</small></div><div class="lm-txt">عند بلوغ ' + t.age +
+                ' سنة مع خدمة مضمونة لا تقل عن <strong>' + t.years + ' سنة</strong></div></div>';
+        }).join('');
+        el33.innerHTML =
+            '<div class="lm-tr head"><span>السن</span><span>الخدمة المطلوبة</span><span>أقل خدمة فعلية</span></div>' +
+            rows.map(function (t) {
+                var rng = (t.age === lastAge) ? t.age + ' فأكثر' : (t.age === t.ageMax ? String(t.age) : t.age + ' – ' + t.ageMax);
+                return '<div class="lm-tr"><b>' + rng + '</b><span>' + t.years + ' سنة</span><span class="g">' + (t.minActual / 12) + ' سنة</span></div>';
+            }).join('');
+    }
+    box.querySelectorAll('.lm-sw-btn').forEach(function (b) {
+        b.setAttribute('aria-selected', b.classList.contains('active') ? 'true' : 'false');
+        b.addEventListener('click', function () {
+            cur = b.dataset.g;
+            box.querySelectorAll('.lm-sw-btn').forEach(function (x) {
+                var on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-selected', on ? 'true' : 'false');
+            });
+            render();
+        });
+    });
+    /* افتح تبويب الجنس الذي اختاره المستخدم في النموذج */
+    document.querySelectorAll('input[name="gender"]').forEach(function (r) {
+        r.addEventListener('change', function () {
+            var b = box.querySelector('.lm-sw-btn[data-g="' + r.value + '"]'); if (b) b.click();
+        });
+    });
+    render();
+})();
+</script>
 </body>
 </html>
